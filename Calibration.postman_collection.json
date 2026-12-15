@@ -1,0 +1,203 @@
+{
+  "info": {
+    "name": "MC_120_v2 · Private test service",
+    "description": "Use only with the test deployment. Store key variables in a local private environment. Requests 3 and 4 use a single synthetic reader. Change the three test identifiers together when starting a new case.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://YOUR-DOMAIN"
+    },
+    {
+      "key": "assignment_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1 · Readiness",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Test service is ready', () => {pm.expect(pm.response.json().mode).to.eql('test'); pm.expect(pm.response.json().status).to.eql('ready');});",
+              "pm.test('MC_120_v2 workbook', () => { const r=pm.response.json(); pm.expect(r.release).to.eql('MC_120_v2'); pm.expect(r.sha256).to.eql('d576722b7eae9f0b705a735fcc9170ec6fbfa26decfbbed6557091d397f28ba5'); pm.expect([r.profiles,r.articles,r.lists,r.placements]).to.eql([12,120,96,576]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 · Map fields without reserving a slot",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/sample?layout=qualtrics",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"preferred\": 2,\n  \"rarely_read\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Sample has all fields',()=>{pm.expect(Object.keys(pm.response.json())).to.have.length(44); pm.expect(pm.response.json().Allocation_Status).to.eql('SAMPLE');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 · Reserve Sports and Technology",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/assign?layout=qualtrics",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"preferred\": 2,\n  \"rarely_read\": 4,\n  \"PROLIFIC_PID\": \"test_person_01\",\n  \"STUDY_ID\": \"test_study\",\n  \"SESSION_ID\": \"test_session_01\",\n  \"ResponseID\": \"R_TEST_01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r=pm.response.json();",
+              "pm.test('Assigned ST',()=>{pm.expect(r.Allocation_Status).to.eql('ASSIGNED');pm.expect(r.Profile_ID).to.eql('ST');});",
+              "if(r.Allocation_Status==='ASSIGNED'){pm.collectionVariables.set('assignment_id',r.Assignment_ID);}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 · Confirm the synthetic submission",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{confirm_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/complete",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Assignment_ID\": \"{{assignment_id}}\",\n  \"ResponseID\": \"R_TEST_01\",\n  \"Main_Done\": \"1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Confirmed once',()=>pm.expect(pm.response.json().Completion_Status).to.eql('COMPLETED'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 · Check private counts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{admin_key}}"
+          }
+        ],
+        "url": "{{base_url}}/admin/status"
+      }
+    },
+    {
+      "name": "6 · Check TS list 81 without reserving a slot",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/sample?layout=qualtrics",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"preferred\": 4,\n  \"rarely_read\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Sample has all fields',()=>{pm.expect(Object.keys(pm.response.json())).to.have.length(44); pm.expect(pm.response.json().Allocation_Status).to.eql('SAMPLE');});",
+              "pm.test('Technology preference and rare Sports reading',()=>{ const r=pm.response.json(); pm.expect(r.Profile_ID).to.eql('TS'); pm.expect(r.Material_Version).to.eql('MC_120_v2'); pm.expect([1,2,3,4,5,6].map(i=>r['Read_0'+i+'_ID'])).to.eql(['S835T','S839T','S815T','S874T','S802T','S631T']); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

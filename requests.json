@@ -1,0 +1,31 @@
+{
+  "sample": {
+    "preferred": 2,
+    "rarely_read": 4
+  },
+  "assign_test": {
+    "preferred": 2,
+    "rarely_read": 4,
+    "PROLIFIC_PID": "test_person_01",
+    "STUDY_ID": "test_study",
+    "SESSION_ID": "test_session_01",
+    "ResponseID": "R_TEST_01"
+  },
+  "completion_test": {
+    "Assignment_ID": "REPLACE_WITH_ASSIGNED_UUID",
+    "ResponseID": "R_TEST_01",
+    "Main_Done": "1"
+  },
+  "assign_qualtrics": {
+    "preferred": "${e://Field/preferred}",
+    "rarely_read": "${e://Field/rarely_read}",
+    "PROLIFIC_PID": "${e://Field/PROLIFIC_PID}",
+    "STUDY_ID": "${e://Field/STUDY_ID}",
+    "SESSION_ID": "${e://Field/SESSION_ID}",
+    "ResponseID": "${e://Field/ResponseID}"
+  },
+  "sample_ts": {
+    "preferred": 4,
+    "rarely_read": 2
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "release": "MC_120_v2",
+  "workbook": "Calibration.xlsx",
+  "sha256": "d576722b7eae9f0b705a735fcc9170ec6fbfa26decfbbed6557091d397f28ba5",
+  "topic_codes": {
+    "1": "Politics",
+    "2": "Sports",
+    "3": "Entertainment",
+    "4": "Technology"
+  },
+  "source_sha256": "1bc31c65e05802c8e94e0b1ed867cb778d178e5113b7857a2da7860441926e52",
+  "embedding_sha256": "0c90ae86aeb9d3d6420ca2e2d038a9fe2fd767d2bd018dda117265e317c34c24",
+  "embedding_model": "text-embedding-3-large",
+  "embedding_dimensions": 3072,
+  "selection_sha256": {
+    "01_inputs.tsv": "a20c952ce26e723f46bbb6eb54b6f02e42695b4c6ec5a67e297b7315016d19b6",
+    "03_ranks_720.tsv": "40e4c1572de72f7e0b242188f8f78fbac225348dec497e2bfce2be305c76aa73",
+    "04_selected_120.tsv": "d159430209346c2527a33949d4dfd9e967fc4be9c9ae5c5838dfcdb01feae380",
+    "05_key_120.tsv": "fca5287e63785c4814fa0bc042b73d0882cd238424264dc61a677f2e96d7b85f",
+    "05_lists_96.tsv": "f3be4fdbce08f1e811635a5394fce818c0137fcd66067c4d16edada6292512a4",
+    "05_positions_576.tsv": "96ac3e4a80a4fab812fd60afecd2518ac1b9a042968f2717f83352386a7bdd0d",
+    "Calibration_Europe_120_96_v2.xlsx": "f1f09961be60f0b8ff400caac2127551a1c2a90e187fe662d5de43772eb6ee05"
+  },
+  "normal_references": {
+    "Politics": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20"
+    ],
+    "Sports": [
+      "S487",
+      "S488",
+      "S489",
+      "S490",
+      "S491",
+      "S492",
+      "S493",
+      "S494",
+      "S495",
+      "S496",
+      "S497",
+      "S498",
+      "S499",
+      "S500",
+      "S501",
+      "S502",
+      "S503",
+      "S504",
+      "S505",
+      "S506"
+    ],
+    "Entertainment": [
+      "E134",
+      "E135",
+      "E136",
+      "E137",
+      "E138",
+      "E139",
+      "E140",
+      "E141",
+      "E142",
+      "E143",
+      "E144",
+      "E145",
+      "E146",
+      "E147",
+      "E148",
+      "E149",
+      "E150",
+      "E151",
+      "E152",
+      "E153"
+    ],
+    "Technology": [
+      "T323",
+      "T324",
+      "T325",
+      "T326",
+      "T327",
+      "T328",
+      "T329",
+      "T330",
+      "T331",
+      "T332",
+      "T333",
+      "T334",
+      "T335",
+      "T336",
+      "T337",
+      "T338",
+      "T339",
+      "T340",
+      "T341",
+      "T342"
+    ]
+  },
+  "source_articles": 800,
+  "eligible": 720,
+  "counts": {
+    "articles": 120,
+    "profiles": 12,
+    "lists": 96,
+    "positions": 576,
+    "core": 96,
+    "middle": 24,
+    "minimum_seconds_per_page": 15
+  },
+  "intervals": {
+    "N": "[0,10]",
+    "M1": "(10,50)",
+    "M2": "[50,90)",
+    "F": "[90,100]"
+  },
+  "profiles": {
+    "PS": {
+      "preferred": "Politics",
+      "rarely_read": "Sports",
+      "ranked": 60,
+      "pool_sizes": [
+        6,
+        24,
+        24,
+        6
+      ],
+      "publishers": 10
+    },
+    "PE": {
+      "preferred": "Politics",
+      "rarely_read": "Entertainment",
+      "ranked": 60,
+      "pool_sizes": [
+        6,
+        24,
+        24,
+        6
+      ],
+      "publishers": 10
+    },
+    "PT": {
+      "preferred": "Politics",
+      "rarely_read": "Technology",
+      "ranked": 60,
+      "pool_sizes": [
+        6,
+        24,
+        24,
+        6
+      ],
+      "publishers": 9
+    },
+    "SP": {
+      "preferred": "Sports",
+      "rarely_read": "Politics",
+      "ranked": 60,
+      "pool_sizes": [
+        6,
+        24,
+        24,
+        6
+      ],
+      "publishers": 10
+    },
+    "SE": {
+      "preferred": "Sports",
+      "rarely_read": "Entertainment",
+      "ranked": 60,
+      "pool_sizes": [
+        6,
+        24,
+        24,
+        6
+      ],
+      "publishers": 8
+    },
+    "ST": {
+      "preferred": "Sports",
+      "rarely_read": "Technology",
+      "ranked": 60,
+      "pool_sizes": [
+        6,
+        24,
+        24,
+        6
+      ],
+      "publishers": 9
+    },
+    "EP": {
+      "preferred": "Entertainment",
+      "rarely_read": "Politics",
+      "ranked": 60,
+      "pool_sizes": [
+        6,
+        24,
+        24,
+        6
+      ],
+      "publishers": 9
+    },
+    "ES": {
+      "preferred": "Entertainment",
+      "rarely_read": "Sports",
+      "ranked": 60,
+      "pool_sizes": [
+        6,
+        24,
+        24,
+        6
+      ],
+      "publishers": 8
+    },
+    "ET": {
+      "preferred": "Entertainment",
+      "rarely_read": "Technology",
+      "ranked": 60,
+      "pool_sizes": [
+        6,
+        24,
+        24,
+        6
+      ],
+      "publishers": 9
+    },
+    "TP": {
+      "preferred": "Technology",
+      "rarely_read": "Politics",
+      "ranked": 60,
+      "pool_sizes": [
+        6,
+        24,
+        24,
+        6
+      ],
+      "publishers": 8
+    },
+    "TS": {
+      "preferred": "Technology",
+      "rarely_read": "Sports",
+      "ranked": 60,
+      "pool_sizes": [
+        6,
+        24,
+        24,
+        6
+      ],
+      "publishers": 10
+    },
+    "TE": {
+      "preferred": "Technology",
+      "rarely_read": "Entertainment",
+      "ranked": 60,
+      "pool_sizes": [
+        6,
+        24,
+        24,
+        6
+      ],
+      "publishers": 9
+    }
+  },
+  "byline_by_position": [
+    "Jamie Ellis",
+    "Taylor Bennett",
+    "Jordan Hayes",
+    "Casey Rowan",
+    "Morgan Reed",
+    "Riley Ashton"
+  ],
+  "publishers": {
+    "CNA": 7,
+    "GOAL": 5,
+    "Los Angeles Times": 5,
+    "TheWrap": 5,
+    "TechRadar": 5,
+    "Gulf News": 4,
+    "The Straits Times": 4,
+    "LBC": 3,
+    "Al Jazeera": 3,
+    "The National": 3,
+    "The Brussels Times": 3,
+    "T3": 3,
+    "Digital Trends": 3,
+    "WFTV": 2,
+    "Sky Sports": 2,
+    "Euronews": 2,
+    "Arab News": 2,
+    "Fox News": 2,
+    "Tom's Hardware": 2,
+    "The Guardian": 2,
+    "CBS News": 2,
+    "Crash.net": 2,
+    "International Business Times UK": 2,
+    "Tennis365": 2,
+    "Music Business Worldwide": 2,
+    "Boston 25 News": 2,
+    "ABC News Australia": 1,
+    "PerthNow": 1,
+    "Daily Sabah": 1,
+    "La Nación": 1,
+    "The Daily Beast": 1,
+    "RNB Philly": 1,
+    "The Register": 1,
+    "MacRumors": 1,
+    "The Local Spain": 1,
+    "RTL Today": 1,
+    "7NEWS": 1,
+    "The Local Sweden": 1,
+    "Heavy": 1,
+    "Sports Illustrated": 1,
+    "Realtor.com": 1,
+    "Capital": 1,
+    "TVBEurope": 1,
+    "Khaleej Times": 1,
+    "The Irish Times": 1,
+    "TechSpot": 1,
+    "Anadolu Agency": 1,
+    "KSL.com": 1,
+    "Major League Soccer": 1,
+    "Tribal Football": 1,
+    "Football Italia": 1,
+    "WTOP": 1,
+    "The Korea Times": 1,
+    "Variety Australia": 1,
+    "GamesRadar+": 1,
+    "New Atlas": 1,
+    "WPXI": 1,
+    "TechCrunch": 1,
+    "BBC Sport": 1,
+    "ABC News (US)": 1,
+    "Maeil Business Newspaper": 1,
+    "Silicon UK": 1,
+    "Tennis.com": 1,
+    "NBC Olympics": 1,
+    "Eastern Eye": 1,
+    "indy100": 1,
+    "Digital Spy": 1
+  },
+  "words": [
+    90,
+    97
+  ],
+  "date_range": [
+    "2009-07-28",
+    "2026-12-14"
+  ],
+  "max_article_cosine": 0.6251308495827075
+}
